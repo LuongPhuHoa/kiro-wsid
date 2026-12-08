@@ -1,0 +1,458 @@
+{
+ "start": "2026-12-07T13:25:49.694Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-08T02:06:08.319Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 12,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "dir": "C:\\Users\\hoaluong\\IdeaProjects\\WSID",
+  "kind": "software",
+  "start": "2026-12-07T13:25:49.694Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist"
+ },
+ "manual": true,
+ "roundKey": "7f7e5f4e6ecff0ad:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "7f7e5f4e6ecff0ad",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headline",
+    "where": "(the page)",
+    "msg": "the page has no visible h1",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "(the page)",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-2)",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-3)",
+    "fix": "keep 128-480px of air between sections (--padt, --padb), fill each section to 55% or merge it into the one above, and drop divider rules",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-4)",
+    "fix": "make each section exactly one or two screens so a screen shows one section; every block of <main> a <section>, no bands inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1, so headings sit a screen apart",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-6)",
+    "fix": "put everything on one .wrap: the same margin left and right (64-120px, 16-24px on a phone), text on its left line or the one split line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-7)",
+    "fix": "start a row's first item on the container's left line and end its last on the right line, all one height, nothing scrolling sideways",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "body",
+    "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-8)",
+    "fix": "top-align every split, text left and visual right, the right column on one shared line, edge to edge on the container",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "body"
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "heading-scale",
+    "where": "(the page)",
+    "msg": "the page has no visible h1",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 49,
+   "layout": 16
+  }
+ },
+ "open": [
+  {
+   "check": "copy-headline",
+   "where": "(the page)",
+   "msg": "the page has no visible h1",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "(the page)",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-2)",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-3)",
+   "fix": "keep 128-480px of air between sections (--padt, --padb), fill each section to 55% or merge it into the one above, and drop divider rules",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-4)",
+   "fix": "make each section exactly one or two screens so a screen shows one section; every block of <main> a <section>, no bands inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-5)",
+   "fix": "give each section one h2, first in its .wrap, and the hero only its h1, so headings sit a screen apart",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-6)",
+   "fix": "put everything on one .wrap: the same margin left and right (64-120px, 16-24px on a phone), text on its left line or the one split line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-7)",
+   "fix": "start a row's first item on the container's left line and end its last on the right line, all one height, nothing scrolling sideways",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "body",
+   "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-8)",
+   "fix": "top-align every split, text left and visual right, the right column on one shared line, edge to edge on the container",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "body"
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 2,
+ "at": "2026-12-08T02:06:08.328Z"
+}

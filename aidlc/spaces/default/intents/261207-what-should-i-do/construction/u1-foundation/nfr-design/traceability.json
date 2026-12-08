@@ -1,0 +1,18 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-foundation",
+  "upstream_ids": ["NFR2.1","NFR2.2","NFR3.1","NFR5.1","NFR6.1","NFR6.2","NFR6.3","NFR7.1","NFR8.1","NFR9.1","NFR7.2"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "OK", "target": "Vite static bundle with a 200 KB compressed build check" },
+    { "id": "NFR2.2", "status": "OK", "target": "saved font files with font-display swap and size-matched fallbacks" },
+    { "id": "NFR3.1", "status": "OK", "target": "token-only colours with a contrast test in light and dark" },
+    { "id": "NFR5.1", "status": "OK", "target": "one base reduced-motion rule" },
+    { "id": "NFR6.1", "status": "OK", "target": "storage helper as the only code touching local storage, no network" },
+    { "id": "NFR6.2", "status": "OK", "target": "unreadable-data error on a failed read, defaults fallback" },
+    { "id": "NFR6.3", "status": "OK", "target": "data-only parsing with a shape check on read" },
+    { "id": "NFR7.1", "status": "OK", "target": "base breakpoints 640 and 1024, 1200 wide content, 44 pixel targets" },
+    { "id": "NFR7.2", "status": "OK", "target": "build target of the latest two versions of four browsers" },
+    { "id": "NFR8.1", "status": "OK", "target": "Vitest coverage with an 80 percent floor and a Playwright setup" },
+    { "id": "NFR9.1", "status": "OK", "target": "free tools only, no hosted service" }
+  ]
+}

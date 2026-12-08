@@ -1,0 +1,79 @@
+/* Design tokens dealt by the design-taste-frontend skill (brand: cream and brown). */
+:root {
+  --p-bg: #fffdf0;
+  --p-surface: #f6f1e0;
+  --p-ink: #5c4534;
+  --p-muted: #7a6551;
+  --p-action: #5c4534;
+
+  --p-inv-bg: #5c4534;
+  --p-inv-surface: #675040;
+  --p-inv-ink: #fffdf0;
+  --p-inv-muted: #d4ccbd;
+
+  /* Active grade (light by default) */
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --action: var(--p-action);
+  --action-ink: var(--p-inv-ink);
+
+  --font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Soft radius scale */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* Layout: breakpoints are 640px and 1024px (media queries cannot read variables) */
+  --content-max: 1200px;
+  --bp-sm: 640px;
+  --bp-lg: 1024px;
+  --target-min: 44px;
+
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+/* Dark grade follows the device unless the person chose a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: var(--p-inv-bg);
+    --surface: var(--p-inv-surface);
+    --ink: var(--p-inv-ink);
+    --muted: var(--p-inv-muted);
+    --action: var(--p-inv-ink);
+    --action-ink: var(--p-inv-bg);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: var(--p-inv-bg);
+  --surface: var(--p-inv-surface);
+  --ink: var(--p-inv-ink);
+  --muted: var(--p-inv-muted);
+  --action: var(--p-inv-ink);
+  --action-ink: var(--p-inv-bg);
+}
+
+:root[data-theme='light'] {
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --action: var(--p-action);
+  --action-ink: var(--p-inv-ink);
+}

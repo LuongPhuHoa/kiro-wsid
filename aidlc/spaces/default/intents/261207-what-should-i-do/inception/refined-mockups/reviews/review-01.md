@@ -1,0 +1,23 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-product-lead-agent
+**Date:** 2026-12-07T13:28:57Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Screen C and top bar of every Screen A step | Insights and My actions have mockups, but no screen shows how a person reaches them. The top bar offers only the theme switch and Starter packs. Stories US7.1 and US7.2 are therefore not reachable in the design. | Add an entry point for Insights and My actions to the top bar or the Starter packs screen, and show it on desktop and phone. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Screen A step 1 and design-system-mapping.md > Type, against stories.md > AC1.3.2 and AC6.2.1 | The confirmed answers Q1 (energy and mode preselected) and Q3 (type pairing left to the skill, so no serif) contradict the approved stories. AC1.3.2 says nothing is selected on a first visit, and AC6.2.1 and AC6.2.2 say a serif type. The mockups follow the answers, but the story criteria still read the old way, so a later check against the stories would fail a correct build. | Note at the gate that AC1.3.2, AC6.2.1 and AC6.2.2 are superseded by Q1 and Q3, or update those criteria. The Susurrus serif mood is dropped, so confirm that is intended. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Screen B, "All packs off" bullet | Story AC3.2.3 shows the kind note when the person asks for an action. The mockup puts it on the Starter packs screen in place of the filter. Nothing shows what the main screen displays when every pack is off. The same gap applies to the kind filter leaving no match (AC3.3.3). | Add an empty-state mockup for the suggestion step, with a Turn on a pack button, for the case where all packs are off. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Screen C, My actions | Add and edit has no form mockup, and the delete confirmation has no dialog mockup. Only the error rule is described in a bullet. The empty list of personal actions is also not shown. | Sketch the add and edit form, the delete confirmation and the empty My actions list, including where focus goes. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Dark mode, and interaction-spec.md > ThemeSwitch | The mockup shows a two-state Light/Dark control. The spec defines three states (follows device, light, dark) and gives no way back to "follows device". Dark mode is sketched once, with no dark view of the timer, ended or error states. | Decide how the person returns to the device setting, and show it in the mockup. Add one dark view of the timer or card. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/accessibility-checklist.md > Operable, and interaction-spec.md > TimerRing | Focus is defined after Try another and after Done. It is not defined when the step changes after Show me one thing, Start, Stop, Rest or Change, or when the ended state appears. Also, role timer is not a live region, so the announce-on-pause, resume and end behaviour needs a separate polite region. | State where focus lands on each step change, and name the live region used for timer announcements. | New |
+| R-07 | Minor | aidlc/spaces/default/intents/261207-what-should-i-do/inception/refined-mockups/mockups.md > Screen A step 2 | The reasons row (too tired, not in the mood, not possible now) shows no confirmation, so it is unclear whether a choice changes later suggestions. With only one match, Try another shows the same card, and the row would then describe the same card. Also, the mockup labels the time chip "Open" while the stories say open-ended. | Say whether the reasons are only recorded or have an effect. Hide the row when the same card returns. Label the chip "Open-ended" or give "Open" an accessible name that says so. | New |
+
+### Summary
+
+Every story with a screen is covered. The rough-mockup gaps are closed: timer paused and ended states, reduced motion, dark mode, Rest, when the reasons chips appear, unlimited rerolls and reload during a timer. The four artifacts agree with Q1 to Q6. Two Major items remain, both with clear workarounds: the missing route to Insights and My actions, and the story criteria that Q1 and Q3 supersede. The remaining findings are Minor.

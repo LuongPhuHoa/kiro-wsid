@@ -1,0 +1,23 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation",
+  "version": 1,
+  "writes": [
+    { "path": ".prettierignore" },
+    { "path": ".prettierrc.json" },
+    { "path": ".taste-skill/" },
+    { "path": "eslint.config.js" },
+    { "path": "index.html" },
+    { "path": "package-lock.json" },
+    { "path": "package.json" },
+    { "path": "playwright.config.ts" },
+    { "path": "public/assets/" },
+    { "path": "public/fonts/" },
+    { "path": "src/" },
+    { "path": "test-results/" },
+    { "path": "tests/" },
+    { "path": "tsconfig.json" },
+    { "path": "vite.config.ts" },
+    { "path": "vitest.config.ts" }
+  ]
+}

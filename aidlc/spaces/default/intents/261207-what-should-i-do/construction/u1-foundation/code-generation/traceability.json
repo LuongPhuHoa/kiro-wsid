@@ -1,0 +1,19 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation",
+  "upstream_ids": ["US6.2", "NFR2.1", "NFR2.2", "NFR3.1", "NFR5.1", "NFR6.1", "NFR6.2", "NFR6.3", "NFR7.1", "NFR7.2", "NFR8.1", "NFR9.1"],
+  "coverage": [
+    { "id": "US6.2", "status": "OK", "target": "src/styles/base.css" },
+    { "id": "NFR2.1", "status": "OK", "target": "vite.config.ts" },
+    { "id": "NFR2.2", "status": "OK", "target": "src/styles/fonts.css" },
+    { "id": "NFR3.1", "status": "OK", "target": "src/styles/tokens.css" },
+    { "id": "NFR5.1", "status": "OK", "target": "src/styles/base.css" },
+    { "id": "NFR6.1", "status": "OK", "target": "src/storage/records.ts" },
+    { "id": "NFR6.2", "status": "OK", "target": "src/storage/records.ts" },
+    { "id": "NFR6.3", "status": "OK", "target": "src/storage/records.ts" },
+    { "id": "NFR7.1", "status": "OK", "target": "src/styles/tokens.css" },
+    { "id": "NFR7.2", "status": "OK", "target": "vite.config.ts" },
+    { "id": "NFR8.1", "status": "OK", "target": "vitest.config.ts" },
+    { "id": "NFR9.1", "status": "OK", "target": "package.json" }
+  ]
+}
