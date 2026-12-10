@@ -1,0 +1,31 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-core-logic",
+  "version": 1,
+  "writes": [
+    { "path": "src/contracts/channel.ts" },
+    { "path": "src/contracts/errors.ts" },
+    { "path": "src/contracts/messages.ts" },
+    { "path": "src/core-logic.ts" },
+    { "path": "src/library/catalogue.ts" },
+    { "path": "src/library/index.ts" },
+    { "path": "src/library/library.ts" },
+    { "path": "src/library/personal.ts" },
+    { "path": "src/main.ts" },
+    { "path": "src/preferences/index.ts" },
+    { "path": "src/preferences/preferences.ts" },
+    { "path": "src/preferences/record.ts" },
+    { "path": "src/recommender/engine.ts" },
+    { "path": "src/recommender/index.ts" },
+    { "path": "src/recommender/recommender.ts" },
+    { "path": "tests/unit/catalogue.test.ts" },
+    { "path": "tests/unit/contracts.test.ts" },
+    { "path": "tests/unit/core-logic-limits.test.ts" },
+    { "path": "tests/unit/core-logic.test.ts" },
+    { "path": "tests/unit/helpers/fake-storage.ts" },
+    { "path": "tests/unit/library.test.ts" },
+    { "path": "tests/unit/preferences.test.ts" },
+    { "path": "tests/unit/recommender.test.ts" },
+    { "path": "vitest.config.ts" }
+  ]
+}

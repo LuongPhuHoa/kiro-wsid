@@ -1,0 +1,22 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-timer-and-history",
+  "upstream_ids": ["NFR1.1","NFR1.2","NFR1.3","NFR2.1","NFR3.1","NFR5.1","NFR6.1","NFR6.2","NFR6.3","NFR6.4","NFR6.5","NFR8.1","NFR8.2","NFR8.3","NFR9.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "one memory read plus at most one write per request, one pass over 3000 records, timed tests at 20 and 50 milliseconds" },
+    { "id": "NFR1.2", "status": "OK", "target": "ticks read only the clock and memory; counting-storage test" },
+    { "id": "NFR1.3", "status": "OK", "target": "numbers computed from endsAt or runStartedAt and the clock; clock-moving test; ended notice on the first tick at or after the end" },
+    { "id": "NFR2.1", "status": "OK", "target": "one read per record with a timed 20 millisecond load test over 3000 records and a size check against 5 KB" },
+    { "id": "NFR3.1", "status": "OK", "target": "plain values for states, errors, fields, parts of the day and my-actions; no display text built here" },
+    { "id": "NFR5.1", "status": "OK", "target": "ticks carry numbers only; separate state notices for the rare moments a screen may announce" },
+    { "id": "NFR6.1", "status": "OK", "target": "own record names only and a source test that bans network calls" },
+    { "id": "NFR6.2", "status": "OK", "target": "pending unreadable flag, clean start, no overwrite of the unreadable record, bad history items dropped singly" },
+    { "id": "NFR6.3", "status": "OK", "target": "per-field validation on read with instants checked by purpose; data-only parsing" },
+    { "id": "NFR6.4", "status": "OK", "target": "history holds only id, time and pack id for 30 days and 3000 records; saved timer holds name and pack id only until it is closed" },
+    { "id": "NFR6.5", "status": "OK", "target": "write first then memory for requested changes; clock-driven writes reported once and retried" },
+    { "id": "NFR8.1", "status": "OK", "target": "Vitest coverage with the foundation 80 percent threshold" },
+    { "id": "NFR8.2", "status": "OK", "target": "clock passed in as a function; tests step every timing rule without waiting" },
+    { "id": "NFR8.3", "status": "OK", "target": "insight tests with fixed records and a fixed time zone offset, boundary hours, ties, my-actions, empty and unreadable history" },
+    { "id": "NFR9.1", "status": "OK", "target": "no new dependency" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-main-flow",
+  "version": 1,
+  "writes": [
+    { "path": ".taste-skill/" },
+    { "path": "index.html" },
+    { "path": "src/app/" },
+    { "path": "src/main-flow/" },
+    { "path": "src/main.ts" },
+    { "path": "src/styles/main-flow.css" },
+    { "path": "tests/e2e/main-flow.spec.ts" },
+    { "path": "tests/unit/app-frame.test.ts" },
+    { "path": "tests/unit/context-step.test.ts" },
+    { "path": "tests/unit/controls.test.ts" },
+    { "path": "tests/unit/done-step.test.ts" },
+    { "path": "tests/unit/helpers/app-harness.ts" },
+    { "path": "tests/unit/main-flow-limits.test.ts" },
+    { "path": "tests/unit/suggestion-step.test.ts" },
+    { "path": "tests/unit/timer-step.test.ts" },
+    { "path": "vitest.config.ts" }
+  ]
+}

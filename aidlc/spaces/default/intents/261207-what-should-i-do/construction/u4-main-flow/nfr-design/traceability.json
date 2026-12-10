@@ -1,0 +1,24 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-main-flow",
+  "upstream_ids": ["NFR1.1","NFR1.2","NFR2.1","NFR2.2","NFR2.3","NFR3.1","NFR3.2","NFR4.1","NFR5.1","NFR6.1","NFR6.2","NFR6.3","NFR7.1","NFR8.1","NFR8.2","NFR8.3","NFR9.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "preselected energy and mode from saved choices; tap-count end-to-end check" },
+    { "id": "NFR1.2", "status": "OK", "target": "one synchronous render pass after the reply; budget ends when the card is in the page and focus has moved; timed component test at 150 milliseconds" },
+    { "id": "NFR2.1", "status": "OK", "target": "minimal start-up with local fonts; throttled end-to-end check that the main button can be focused within 2 seconds" },
+    { "id": "NFR2.2", "status": "OK", "target": "no framework or library; bundle size read before and after against 25 KB and the 200 KB check" },
+    { "id": "NFR2.3", "status": "OK", "target": "only transform and opacity animated, one SVG circle, reserved space for notes, layout-shift and 4 millisecond ring-update checks" },
+    { "id": "NFR3.1", "status": "OK", "target": "tokens only for colour; contrast unit test over token and composite pairs in both looks; check mark on the chosen chip" },
+    { "id": "NFR3.2", "status": "OK", "target": "one polite live region in the frame; ring role timer with no per-second announcement; landmarks and names" },
+    { "id": "NFR4.1", "status": "OK", "target": "radio groups with roving tab index; one focus manager implementing the focus table; 2 pixel focus ring; keyboard end-to-end check" },
+    { "id": "NFR5.1", "status": "OK", "target": "one reduced-motion media rule and a data-still attribute; the still control saves the setting; end-to-end check with reduced motion" },
+    { "id": "NFR6.1", "status": "OK", "target": "screens import only the channel and contract types; end-to-end check for outside requests; source test of imports" },
+    { "id": "NFR6.2", "status": "OK", "target": "one element helper that sets text; source test banning innerHTML, outerHTML and insertAdjacentHTML; component test with angle brackets" },
+    { "id": "NFR6.3", "status": "OK", "target": "fixed note sentences chosen by event kind; nothing written to the console" },
+    { "id": "NFR7.1", "status": "OK", "target": "one stylesheet with three width ranges and 44 pixel targets; 320 pixel end-to-end check for sideways scrolling" },
+    { "id": "NFR8.1", "status": "OK", "target": "component tests per step with the real channel and logic Units; coverage include extended with src/app and src/main-flow under the foundation 80 percent threshold" },
+    { "id": "NFR8.2", "status": "OK", "target": "Playwright main-flow check with data-testid names from frontend-components.md" },
+    { "id": "NFR8.3", "status": "OK", "target": "the design skill's checker and finish gate run at build, result named in the code summary" },
+    { "id": "NFR9.1", "status": "OK", "target": "no new dependency" }
+  ]
+}

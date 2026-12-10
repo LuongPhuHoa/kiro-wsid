@@ -1,0 +1,703 @@
+/*
+ * Main flow: the app frame and the four steps (u4-main-flow).
+ * Colours come only from the foundation tokens (tokens.css); nothing here writes a colour.
+ * Width ranges: 320 to 639 (the base rules), 640 to 1023, 1024 and wider (content up to 1200).
+ * Only transform and opacity move. Reduced motion and `data-still` on the root stop the movement.
+ *
+ * The dealt moment of the design skill is the completion (the Done step): a soft ring blooms
+ * behind the heading once. The hero entrance is the Context heading arriving line by line.
+ */
+
+:root {
+  /* Motion tokens of the design skill: hover in 150, out 120, press 90, one ease-out. */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The focus ring: 2 pixels, offset 2 pixels, never removed. */
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(2.5rem, 1.5rem, 0);
+  }
+}
+
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* ---- Frame -------------------------------------------------------------------------- */
+
+/* One container for the nav and the screen: equal margins, 16 on a phone, 48 on a tablet, 64 to 120 on a desktop. */
+:root {
+  --gut: 16px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gut: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gut: 64px;
+  }
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gut), var(--content-max));
+  margin-inline: auto;
+}
+
+/* The app root carries no box of its own: the screen section does. */
+.app-root {
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* The nav lies over the top of the one screen, so the screen starts at the top of the page. */
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+
+.top-bar-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4) 0;
+}
+
+@media (min-width: 1024px) {
+  .top-bar-row {
+    padding-block: var(--space-5) 0;
+  }
+}
+
+.top-bar-row > .skip-link {
+  left: 0;
+}
+
+/* On a phone the name and the theme switch share the first row and the links take the second. */
+@media (max-width: 639px) {
+  .top-bar-row {
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .top-tools {
+    display: contents;
+  }
+
+  .top-bar-row .theme-switch {
+    order: 2;
+  }
+
+  .top-bar-row .top-links {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* The screen: exactly one screen tall (taller only when a step needs it), content centred. */
+.screen {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--target-min) + var(--space-7)) var(--space-7);
+}
+
+@media (max-width: 639px) {
+  .screen {
+    padding-top: calc(var(--target-min) * 3 + var(--space-5) * 2);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.top-link,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2) 0 0;
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+}
+
+.theme-switch {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.flow,
+.view {
+  display: block;
+}
+
+.flow[hidden],
+.view[hidden] {
+  display: none;
+}
+
+/* ---- Steps -------------------------------------------------------------------------- */
+
+.step {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-top: var(--space-4);
+  animation: rise var(--dur) var(--m-ease) both;
+}
+
+@media (min-width: 1024px) {
+  .step {
+    max-width: 48rem;
+    padding-top: var(--space-6);
+  }
+}
+
+.step > h1 {
+  outline-offset: 6px;
+}
+
+/* The load entrance: the question arrives line by line over about 1.1 s, then the rows rise. */
+.entrance-heading .line {
+  display: block;
+  animation: rise 750ms var(--m-enter) both;
+}
+
+.entrance-heading .line:nth-child(2) {
+  animation-delay: 350ms;
+}
+
+.entrance-rows {
+  animation: rise 500ms var(--m-enter) 600ms both;
+}
+
+/* ---- Chips ------------------------------------------------------------------------- */
+
+.rows {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+.chip-row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .chip-row {
+    grid-template-columns: 6rem 1fr;
+    align-items: center;
+  }
+}
+
+.row-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.chips,
+.reason-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    transform var(--m-out) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease);
+}
+
+.chip-mark {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  opacity: 0;
+}
+
+.chip[aria-checked='true'] {
+  color: var(--action-ink);
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.chip[aria-checked='true'] .chip-mark {
+  opacity: 1;
+}
+
+/* ---- Buttons ----------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 var(--space-5);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--action);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition:
+    transform var(--m-out) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease);
+}
+
+.btn-primary {
+  color: var(--action-ink);
+  background: var(--action);
+}
+
+.btn-secondary {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--muted);
+}
+
+/* The quiet look: still focusable, still reports a press, and says why in words. */
+.btn.is-quiet {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--muted);
+  border-style: dashed;
+}
+
+.btn.is-busy {
+  cursor: progress;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover,
+  .btn:hover,
+  .theme-switch:hover {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+
+  .btn-primary:not(.is-quiet):hover {
+    background: color-mix(in srgb, var(--action) 86%, var(--ink));
+  }
+
+  .chip[aria-checked='false']:hover,
+  .btn-secondary:hover,
+  .theme-switch:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .top-link:hover,
+  .back-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.chip:active,
+.btn:active,
+.theme-switch:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 639px) {
+  .actions > .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---- Card and notes ------------------------------------------------------------------- */
+
+.card {
+  padding: var(--space-5) var(--space-4);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: var(--radius-l);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-6) var(--space-6);
+  }
+}
+
+.card h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.reason,
+.duration,
+.fit-note {
+  overflow-wrap: anywhere;
+}
+
+.duration {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.fit-note {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.fit-note p {
+  margin: 0;
+}
+
+.reasons-row {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.context-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  color: var(--muted);
+}
+
+.context-summary p {
+  margin: 0;
+}
+
+.note-slot:empty {
+  display: none;
+}
+
+.note {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+}
+
+.note p {
+  margin: 0 0 var(--space-2);
+}
+
+.note p:last-child {
+  margin: 0;
+}
+
+/* ---- Timer ---------------------------------------------------------------------------- */
+
+.step-timer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  text-align: center;
+}
+
+.step-timer > h1 {
+  overflow-wrap: anywhere;
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: 24rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 6%, transparent),
+    transparent 65%
+  );
+}
+
+.ambient-a {
+  top: -6rem;
+  left: -8rem;
+}
+
+.ambient-b {
+  right: -8rem;
+  bottom: -8rem;
+}
+
+.step-timer:has(.ring[data-state='running']) .ambient,
+.step-timer:has(.ring[data-state='open-ended']) .ambient {
+  animation: drift 18s linear infinite alternate;
+}
+
+.timer-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+}
+
+.still-control {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.still-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.still-control[aria-pressed='true'] .still-dot {
+  background: var(--ink);
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(16rem, 70vw);
+  aspect-ratio: 1;
+}
+
+.ring-breath,
+.ring-text {
+  grid-area: 1 / 1;
+}
+
+.ring-breath {
+  width: 100%;
+  height: 100%;
+}
+
+.ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ring-circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ring-text {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.ring-time {
+  font-family: var(--font-mono);
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.ring-status {
+  min-height: 1.6em;
+}
+
+.ring[data-state='running'] .ring-breath {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.step-timer .actions {
+  justify-content: center;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+/* The still control and reduced motion both stop the gentle movement. */
+:root[data-still] .ring-breath,
+:root[data-still] .ambient {
+  animation: none;
+}
+
+/* ---- Done: the dealt moment ---------------------------------------------------------- */
+
+.step-done {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--space-7) var(--space-2);
+  text-align: center;
+}
+
+.step-done .actions {
+  justify-content: center;
+}
+
+.step-done > h1 {
+  animation: rise 700ms var(--m-enter) both;
+}
+
+.done-bloom {
+  position: absolute;
+  top: var(--space-5);
+  left: calc(50% - 7rem);
+  z-index: -1;
+  width: 14rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: bloom 1.6s var(--m-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-bloom {
+    display: none;
+  }
+}
+
+:root[data-still] .done-bloom {
+  display: none;
+}
+
+/* ---- Switch (used by u5-packs-and-my-actions) ----------------------------------------- */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 2px;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-pill);
+}
+
+.switch-knob {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: transform 180ms var(--m-ease);
+}
+
+.switch[aria-checked='true'] .switch-knob {
+  transform: translateX(1.2rem);
+}

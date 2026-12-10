@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-timer-and-history",
+  "version": 1,
+  "writes": [
+    { "path": "src/contracts/messages.ts" },
+    { "path": "src/history/history.ts" },
+    { "path": "src/history/index.ts" },
+    { "path": "src/history/insights.ts" },
+    { "path": "src/history/records.ts" },
+    { "path": "src/main.ts" },
+    { "path": "src/timer-and-history.ts" },
+    { "path": "src/timer/index.ts" },
+    { "path": "src/timer/session.ts" },
+    { "path": "src/timer/timer.ts" },
+    { "path": "tests/unit/contracts.test.ts" },
+    { "path": "tests/unit/history.test.ts" },
+    { "path": "tests/unit/insights.test.ts" },
+    { "path": "tests/unit/timer-and-history.test.ts" },
+    { "path": "tests/unit/timer-history-limits.test.ts" },
+    { "path": "tests/unit/timer.test.ts" },
+    { "path": "vitest.config.ts" }
+  ]
+}

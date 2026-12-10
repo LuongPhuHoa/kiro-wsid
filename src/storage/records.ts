@@ -1,4 +1,4 @@
-// C1 storage helper over localStorage. Data stays on this device.
+﻿// C1 storage helper over localStorage. Data stays on this device.
 // Unreadable data throws UnreadableDataError and is never returned.
 // A refused write (quota or blocked storage) throws StorageFullError.
 
@@ -25,7 +25,7 @@ export function readRecord<T extends object = object>(name: RecordName): ReadRes
   if (raw === null) return { value: {} as T, found: false };
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (parsed === null || typeof parsed !== 'object') {
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
       throw new Error('not an object');
     }
     return { value: parsed as T, found: true };
@@ -50,3 +50,4 @@ export function removeRecord(name: RecordName): RemoveResult {
   s.removeItem(key);
   return { removed: existed };
 }
+

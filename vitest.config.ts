@@ -1,6 +1,5 @@
-import { defineConfig } from 'vitest/config';
+﻿import { defineConfig } from 'vitest/config';
 
-// No coverage threshold here: the 80% line floor is checked by Build and Test on the full suite.
 export default defineConfig({
   test: {
     environment: 'jsdom',
@@ -8,6 +7,21 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
+      include: [
+        'src/storage/**',
+        'src/contracts/**',
+        'src/preferences/**',
+        'src/library/**',
+        'src/recommender/**',
+        'src/timer/**',
+        'src/history/**',
+        'src/app/**',
+        'src/main-flow/**',
+        'src/packs/**',
+        'src/my-actions/**',
+        'src/views.ts',
+      ],
+      thresholds: { lines: 80 },
     },
   },
 });

@@ -1,0 +1,6 @@
+[
+  { "check": "links", "target": "a.brand", "reason": "the name links to the main screen route #/, which the app frame shows; it is not an id on the page" },
+  { "check": "links", "target": "Starter packs", "reason": "the view #/packs is mounted later by the u5-packs-and-my-actions Unit through the app frame" },
+  { "check": "links", "target": "Insights", "reason": "the view #/insights is mounted later by the u6-insights Unit through the app frame" },
+  { "check": "links", "target": "My actions", "reason": "the view #/my-actions is mounted later by the u5-packs-and-my-actions Unit through the app frame" }
+]

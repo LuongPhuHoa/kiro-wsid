@@ -1,0 +1,23 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-packs-and-my-actions",
+  "upstream_ids": ["NFR1.1","NFR2.1","NFR2.2","NFR2.3","NFR3.1","NFR3.2","NFR4.1","NFR5.1","NFR6.1","NFR6.2","NFR6.3","NFR7.1","NFR8.1","NFR8.2","NFR8.3","NFR9.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "views render only when their route opens; u4 tap-count check runs with the views mounted" },
+    { "id": "NFR2.1", "status": "OK", "target": "two requests at once and one render pass per open; timed test with 500 actions at 200 milliseconds" },
+    { "id": "NFR2.2", "status": "OK", "target": "optimistic switch and chip with rollback; row-level updates; timed tests at 100 milliseconds" },
+    { "id": "NFR2.3", "status": "OK", "target": "no library, reuse of shared controls; bundle size read before and after against 10 KB and the 200 KB check" },
+    { "id": "NFR3.1", "status": "OK", "target": "tokens only; On or Off text, check marks and text errors; contrast test of this Unit's pairs in both looks" },
+    { "id": "NFR3.2", "status": "OK", "target": "one h1 per view, shared switch and radio group, labels, aria-describedby errors, announcements through the frame" },
+    { "id": "NFR4.1", "status": "OK", "target": "native controls, disclosure button with aria-expanded, one focus helper per view, keyboard end-to-end check" },
+    { "id": "NFR5.1", "status": "OK", "target": "transform and opacity only under the reduced-motion rule and data-still attribute" },
+    { "id": "NFR6.1", "status": "OK", "target": "imports only the channel, contract types and shared controls; source test of imports" },
+    { "id": "NFR6.2", "status": "OK", "target": "element helper setting text only; source test banning innerHTML, outerHTML and insertAdjacentHTML; angle-bracket component test" },
+    { "id": "NFR6.3", "status": "OK", "target": "checkAction trims and checks limits before sending with the same fields shape; fixed sentences" },
+    { "id": "NFR7.1", "status": "OK", "target": "views.css with three width ranges, stacked switches on a phone, 44 pixel minimum; 320 pixel end-to-end check" },
+    { "id": "NFR8.1", "status": "OK", "target": "component tests with the real channel and logic; busy Save and Delete double-press test; coverage include extended under the 80 percent threshold" },
+    { "id": "NFR8.2", "status": "OK", "target": "views end-to-end check; own action suggested with every pack off so it is the only candidate" },
+    { "id": "NFR8.3", "status": "OK", "target": "design skill checker run on the views; result and any part it cannot check named in the code summary" },
+    { "id": "NFR9.1", "status": "OK", "target": "no new dependency" }
+  ]
+}

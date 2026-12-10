@@ -60,6 +60,68 @@
 
 
 
+
+
+
+- **Construction Verification Command**: npm run lint && npm run build && npm run test:unit && npm run test:e2e
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- **Active Unit**: u5-packs-and-my-actions
+
+- **Unit Stage**: code-generation
+
+- **Unit State**: in-progress
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -120,7 +182,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-08T01:58:38Z
+- **Last Updated**: 2026-12-09T04:48:30Z
 
 - **Construction Autonomy Mode**: autonomous
 

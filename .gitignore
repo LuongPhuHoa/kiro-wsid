@@ -77,3 +77,4 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+.ast-graph/

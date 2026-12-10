@@ -1,0 +1,22 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-core-logic",
+  "upstream_ids": ["NFR1.1","NFR1.2","NFR2.1","NFR2.2","NFR3.1","NFR5.1","NFR6.1","NFR6.2","NFR6.3","NFR6.4","NFR6.5","NFR8.1","NFR8.2","NFR8.3","NFR9.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "single-pass matching with a timed 50 millisecond test on 500 personal actions" },
+    { "id": "NFR1.2", "status": "OK", "target": "records loaded once and held in memory; counting-storage test" },
+    { "id": "NFR2.1", "status": "OK", "target": "one read per record with a timed 20 millisecond load test and a size check against 10 KB" },
+    { "id": "NFR2.2", "status": "OK", "target": "starter catalogue as a typed constant in the bundle" },
+    { "id": "NFR3.1", "status": "OK", "target": "plain codes for fit, relaxed and NoFitError reason; no display text built here" },
+    { "id": "NFR5.1", "status": "OK", "target": "stillMotion and theme stored with a preferences changed notice" },
+    { "id": "NFR6.1", "status": "OK", "target": "own record names only and a source test that bans network calls" },
+    { "id": "NFR6.2", "status": "OK", "target": "pending unreadable flag, defaults fallback and no overwrite of the unreadable record" },
+    { "id": "NFR6.3", "status": "OK", "target": "per-field validation on read; data-only parsing" },
+    { "id": "NFR6.4", "status": "OK", "target": "name trimmed and limited to 60 characters and kept as plain text" },
+    { "id": "NFR6.5", "status": "OK", "target": "memory changed only after a successful write" },
+    { "id": "NFR8.1", "status": "OK", "target": "Vitest coverage with the foundation 80 percent threshold" },
+    { "id": "NFR8.2", "status": "OK", "target": "catalogue test over 60 combinations, pack sizes, kind counts and field limits" },
+    { "id": "NFR8.3", "status": "OK", "target": "fixed random source tests for no repeat, restart, narrowing order, fit label and delete handling" },
+    { "id": "NFR9.1", "status": "OK", "target": "no new dependency" }
+  ]
+}

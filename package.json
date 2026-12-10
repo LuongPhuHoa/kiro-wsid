@@ -1,16 +1,17 @@
-{
+﻿{
   "name": "what-should-i-do",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-bundle-size.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "lint": "eslint src tests",
     "format": "prettier --write src tests index.html vite.config.ts vitest.config.ts playwright.config.ts",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,3 +30,4 @@
     "vitest": "^5.1.2"
   }
 }
+

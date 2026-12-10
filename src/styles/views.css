@@ -1,0 +1,316 @@
+/*
+ * The Starter packs and My actions views (u5-packs-and-my-actions).
+ * Colours come only from the foundation tokens (tokens.css); nothing here writes a colour.
+ * Width ranges: 320 to 639 (the base rules), 640 to 1023, 1024 and wider.
+ * Only transform and opacity move. Reduced motion and `data-still` stop the movement.
+ */
+
+.view-body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-top: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .view-body {
+    max-width: 48rem;
+    padding-top: var(--space-6);
+  }
+}
+
+.view-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.view-section > h1,
+.view-head > h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.view-intro {
+  margin: 0;
+  color: var(--muted);
+}
+
+.view-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+@media (max-width: 639px) {
+  .view-head > .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---- Pack switches ------------------------------------------------------------------- */
+
+.switch-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .switch-list {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-5);
+  }
+}
+
+.switch-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+}
+
+.switch-item .switch {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  text-align: left;
+  font: inherit;
+}
+
+.switch-label {
+  overflow-wrap: anywhere;
+}
+
+.switch-count {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* On: the track is filled with the action colour and the knob takes the ink on it. */
+.switch[aria-checked='true'] .switch-track {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.switch[aria-checked='true'] .switch-knob {
+  background: var(--action-ink);
+}
+
+.switch-knob {
+  transition: transform 180ms var(--m-ease);
+}
+
+/* The knob slides by transform over 180 ms; reduced motion and the still setting stop it. */
+@media (prefers-reduced-motion: reduce) {
+  .switch-knob {
+    transition: none;
+  }
+}
+
+:root[data-still] .switch-knob {
+  transition: none;
+}
+
+.filter-slot .chip-row {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .filter-slot .chip-row {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+
+/* ---- My actions list ------------------------------------------------------------------ */
+
+.action-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+}
+
+.action-row:focus-visible {
+  outline-offset: 2px;
+}
+
+.row-text {
+  display: grid;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.action-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.action-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.confirm-text {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .row-actions {
+    flex: 1 1 100%;
+  }
+
+  .row-actions > .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* ---- Form ------------------------------------------------------------------------------ */
+
+.action-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.action-form h2 {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-weight: 500;
+}
+
+.field-input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  font: inherit;
+  background: transparent;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-m);
+}
+
+@media (min-width: 640px) {
+  .field-input-short {
+    max-width: 12rem;
+  }
+}
+
+.field-input[aria-invalid='true'],
+.field [aria-invalid='true'] {
+  border-color: var(--ink);
+  border-width: 2px;
+}
+
+/* An error is a sentence with a mark in front, so it never relies on colour. */
+.field-error {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.field-error::before {
+  content: '! ';
+  font-weight: 700;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.more-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.more-panel[hidden] {
+  display: none;
+}
+
+.disclosure {
+  justify-self: start;
+}
+
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.option-group legend {
+  padding: 0;
+  font-weight: 500;
+}
+
+.option-hint {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  cursor: pointer;
+}
+
+.option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--action);
+}
+
+.action-form .actions {
+  margin-top: 0;
+}
+
+.empty-slot:empty {
+  display: none;
+}
+
+/* Nothing in these views may push the page sideways at 320 pixels: long text wraps. */
+.view-body {
+  overflow-wrap: anywhere;
+}

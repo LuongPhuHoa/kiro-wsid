@@ -52,11 +52,21 @@ export class MessageChannel {
     };
   }
 
-  /** Send a notice to every subscriber, in the order they subscribed. */
+  /**
+   * Send a notice to every subscriber, in the order they subscribed.
+   * A listener that throws is reported and skipped: the others still run and the
+   * publisher is never failed (a saved write must not turn into a reported failure).
+   */
   publish<K extends NoticeTopics>(topic: K, payload: NoticeOf<K>): void {
     const set = this.listeners.get(topic);
     if (!set) return;
-    for (const fn of [...set]) fn(payload);
+    for (const fn of [...set]) {
+      try {
+        fn(payload);
+      } catch (error) {
+        console.error(`Listener for ${topic} failed`, error);
+      }
+    }
   }
 }
 

@@ -1,7 +1,7 @@
 {
  "page": "C:\\Users\\hoaluong\\IdeaProjects\\WSID\\dist\\index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-08T02:05:04.088Z",
+ "at": "2026-12-09T03:46:21.928Z",
  "out": "C:\\Users\\hoaluong\\IdeaProjects\\WSID\\.taste-skill\\gate\\consistency",
  "widths": [
   {
@@ -9,45 +9,97 @@
    "height": 900,
    "screens": 1,
    "held": 0,
-   "errors": [
-    "section-tile: no top-level sections (no main > *, no body > section)"
-   ],
+   "errors": [],
    "findings": [
     {
-     "check": "copy-headline",
+     "check": "links",
      "sev": "FAIL",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "the page has no visible h1",
-     "stop": null,
+     "sel": "header.nav.top-bar > div.wrap.top-bar-row > a.brand",
+     "text": "What Should I Do",
+     "msg": "\"What Should I Do\" goes to #/, which is not on this page",
+     "stop": 0,
+     "crop": "1440-01-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.wrap.top-bar-row > div.top-tools > nav.top-links > a.top-link:nth-of-type(1)",
+     "text": "Starter packs",
+     "msg": "\"Starter packs\" goes to #/packs, which is not on this page",
+     "stop": 0,
+     "crop": "1440-02-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.wrap.top-bar-row > div.top-tools > nav.top-links > a.top-link:nth-of-type(2)",
+     "text": "Insights",
+     "msg": "\"Insights\" goes to #/insights, which is not on this page",
+     "stop": 0,
+     "crop": "1440-03-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.wrap.top-bar-row > div.top-tools > nav.top-links > a.top-link:nth-of-type(3)",
+     "text": "My actions",
+     "msg": "\"My actions\" goes to #/my-actions, which is not on this page",
+     "stop": 0,
+     "crop": "1440-04-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "copy-headline",
+     "sev": "WARN",
+     "sel": "div.wrap.mo-cs > div.flow.hero-text > section.step.step-context > h1.entrance-heading",
+     "text": "How much time and energy do you have right now?",
+     "msg": "\"How much time and energy do you have right now?\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+     "stop": 0,
+     "crop": "1440-05-copy-headline.jpg",
      "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words"
     },
     {
-     "check": "copy-fact",
-     "sev": "FAIL",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "the first screen holds no number, price, date, place, platform or genre",
-     "stop": null,
-     "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim"
+     "check": "copy-headline",
+     "sev": "WARN",
+     "sel": "div.wrap.mo-cs > div.flow.hero-text > section.step.step-context > h1.entrance-heading",
+     "text": "How much time and energy do you have right now?",
+     "msg": "the h1 has 10 words (2 to 8 read at a glance)",
+     "stop": 0,
+     "crop": "1440-06-copy-headline.jpg",
+     "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words"
     },
     {
-     "check": "heading-scale",
+     "check": "copy-buttons",
      "sev": "WARN",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "the page has no visible h1",
-     "stop": null,
-     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+     "sel": "header.nav.top-bar > div.wrap.top-bar-row > div.top-tools > button.theme-switch",
+     "text": "Theme: Device",
+     "msg": "\"Theme: Device\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Show me one thing\")",
+     "stop": 0,
+     "crop": "1440-07-copy-buttons.jpg",
+     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
     },
     {
-     "check": "moment-none",
+     "check": "stranded-action",
      "sev": "WARN",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
-     "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
-     "stop": null
+     "sel": "div.flow.hero-text > section.step.step-context > div.actions.entrance-rows > button.btn.btn-primary",
+     "text": "Show me one thing",
+     "msg": "stands 244px down from the nearest text of its block (\"How much time and energy do yo\") (inside a held section or scroll scene, whose motion --quick does not check)",
+     "stop": 0,
+     "crop": "1440-08-stranded-action.jpg",
+     "fix": "put the button under or beside the text it belongs to"
+    },
+    {
+     "check": "empty-area",
+     "sev": "WARN",
+     "sel": "main#app > section.screen",
+     "text": "How much time and energy do you have rig",
+     "msg": "38% of the section is empty: 144px above its first content, 144px under its last (div.wrap.mo-cs), in its 760px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 0,
+     "crop": "1440-09-empty-area.jpg",
+     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
      "check": "share-meta",
@@ -59,76 +111,23 @@
      "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)"
     },
     {
-     "check": "hero-screen",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-1)",
-     "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
-     "rule": "SR-1 T0"
-    },
-    {
-     "check": "section-height",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-2)",
-     "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
-     "rule": "SR-2 T0"
-    },
-    {
-     "check": "section-air",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-3)",
-     "fix": "keep 128-480px of air between sections (--padt, --padb), fill each section to 55% or merge it into the one above, and drop divider rules",
-     "rule": "SR-3 T0"
-    },
-    {
-     "check": "one-section",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-4)",
-     "fix": "make each section exactly one or two screens so a screen shows one section; every block of <main> a <section>, no bands inside one",
-     "rule": "SR-4 T0"
-    },
-    {
-     "check": "one-heading",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-5)",
-     "fix": "give each section one h2, first in its .wrap, and the hero only its h1, so headings sit a screen apart",
-     "rule": "SR-5 T0"
+     "check": "container-edges",
+     "sev": "WARN",
+     "sel": "div.wrap.mo-cs > div.flow.hero-text > section.step.step-context > h1.entrance-heading",
+     "text": "How much time and energy do you have rig",
+     "msg": "6 text blocks start on a left line at x 336, 216px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (also \"How much time and energy\", \"do you have right now?\", \"Time\") (it is in a scroll scene: told as a WARN) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines",
+     "crop": "1440-rhythm-01-container-edges.jpg"
     },
     {
      "check": "container-edges",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-6)",
-     "fix": "put everything on one .wrap: the same margin left and right (64-120px, 16-24px on a phone), text on its left line or the one split line",
-     "rule": "SR-6 T0"
-    },
-    {
-     "check": "row-lines",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-7)",
-     "fix": "start a row's first item on the container's left line and end its last on the right line, all one height, nothing scrolling sideways",
-     "rule": "SR-7 T0"
-    },
-    {
-     "check": "split-pair",
-     "sev": "FAIL",
-     "sel": "body",
-     "text": "",
-     "msg": "no sections found: nothing in <main>, or at the top of the page, to measure (SR-8)",
-     "fix": "top-align every split, text left and visual right, the right column on one shared line, edge to edge on the container",
-     "rule": "SR-8 T0"
+     "sev": "WARN",
+     "sel": "div.wrap.mo-cs > div.flow.hero-text > section.step.step-context > h1.entrance-heading",
+     "text": "How much time and energy do you have rig",
+     "msg": "the h1 starts 216px right of the container's left: every h1 and h2 starts on it, 2px either way (it is in a scroll scene: told as a WARN) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines"
     }
    ],
    "glAsked": 0
@@ -138,18 +137,17 @@
    "height": 844,
    "screens": 1,
    "held": 0,
-   "errors": [
-    "section-tile: no top-level sections (no main > *, no body > section)"
-   ],
+   "errors": [],
    "findings": [
     {
-     "check": "heading-scale",
+     "check": "stranded-action",
      "sev": "WARN",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "the page has no visible h1",
-     "stop": null,
-     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+     "sel": "div.flow.hero-text > section.step.step-context > div.actions.entrance-rows > button.btn.btn-primary",
+     "text": "Show me one thing",
+     "msg": "stands 443px down from the nearest text of its block (\"How much time and energy do yo\") (inside a held section or scroll scene, whose motion --quick does not check)",
+     "stop": 0,
+     "crop": "390-01-stranded-action.jpg",
+     "fix": "put the button under or beside the text it belongs to"
     }
    ],
    "glAsked": 0
@@ -186,11 +184,22 @@
   "width": 320,
   "height": 640,
   "errors": [],
-  "findings": []
+  "findings": [
+   {
+    "check": "fold-cut",
+    "sev": "WARN",
+    "sel": "div.rows.entrance-rows > div.chip-row:nth-of-type(2) > div.chips > button.chip:nth-of-type(1)",
+    "text": "✓ Low",
+    "msg": "the hero's button \"✓ Low\" is cut by the bottom of the first screen (14px of its 44px below the fold)",
+    "crop": "narrow-320-01-fold-cut.jpg",
+    "width": 320,
+    "fix": "size the hero so the heading ends above the fold, or starts below it"
+   }
+  ]
  },
  "counts": {
-  "FAIL": 10,
-  "WARN": 4
+  "FAIL": 4,
+  "WARN": 10
  },
  "checks": {
   "assets": "PASS",
@@ -214,7 +223,7 @@
   "tap-size": "PASS",
   "row-gap": "PASS",
   "cut-text": "PASS",
-  "fold-cut": "PASS",
+  "fold-cut": "WARN",
   "marquee": "PASS",
   "scroll-linked": "not checked",
   "scroll-reveal": "not checked",
@@ -240,12 +249,12 @@
   "button-picture": "PASS",
   "cta": "PASS",
   "pricing-tiers": "PASS",
-  "copy-headline": "FAIL",
-  "copy-fact": "FAIL",
+  "copy-headline": "WARN",
+  "copy-fact": "PASS",
   "copy-headings": "PASS",
-  "copy-buttons": "PASS",
+  "copy-buttons": "WARN",
   "copy-actions": "PASS",
-  "heading-scale": "WARN",
+  "heading-scale": "PASS",
   "stagger": "PASS",
   "top-stagger": "PASS",
   "off-grid": "PASS",
@@ -260,7 +269,7 @@
   "section-gaps": "PASS",
   "proximity": "PASS",
   "hole": "PASS",
-  "links": "PASS",
+  "links": "FAIL",
   "forms": "not checked",
   "photo-upscale": "PASS",
   "photo-set": "PASS",
@@ -271,7 +280,7 @@
   "heading-align": "PASS",
   "label-centre": "PASS",
   "fake-button": "PASS",
-  "stranded-action": "PASS",
+  "stranded-action": "WARN",
   "orphan": "PASS",
   "unit-break": "PASS",
   "tab-wrap": "PASS",
@@ -299,25 +308,25 @@
   "visual-empty": "PASS",
   "effect-kind": "PASS",
   "hero-enter": "PASS",
-  "moment-none": "WARN",
+  "moment-none": "PASS",
   "street-number": "PASS",
   "postcode": "PASS",
   "coordinates": "PASS",
   "company-number": "PASS",
   "phone-number": "PASS",
-  "hero-screen": "FAIL",
-  "section-height": "FAIL",
-  "section-air": "FAIL",
-  "one-section": "FAIL",
-  "one-heading": "FAIL",
-  "container-edges": "FAIL",
-  "row-lines": "FAIL",
-  "split-pair": "FAIL",
+  "hero-screen": "PASS",
+  "section-height": "PASS",
+  "section-air": "PASS",
+  "one-section": "PASS",
+  "one-heading": "PASS",
+  "container-edges": "WARN",
+  "row-lines": "PASS",
+  "split-pair": "PASS",
   "motion-layer": "PASS",
   "count-text": "PASS",
   "loop-cycle": "PASS",
   "section-tile": "PASS",
-  "empty-area": "PASS",
+  "empty-area": "WARN",
   "a11y-name": "PASS",
   "img-alt": "PASS",
   "field-label": "PASS",

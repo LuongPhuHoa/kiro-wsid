@@ -1,0 +1,23 @@
+Starter packs
+
+Choose which packs your suggestions can come from.
+
+Every pack is off. Turn one on to get suggestions from it. Actions you add yourself can still be suggested.
+
+That switch could not be saved, so it is back as it was.
+
+My actions
+
+Actions you add here can be suggested along with the starter packs.
+
+No actions of your own yet. Add one and it can be suggested.
+
+Give it a name.
+
+Keep the name to 60 characters.
+
+Use a whole number of minutes from 1 to 240.
+
+That action could not be saved. What you typed is still here.
+
+That action could not be deleted, so it is still in the list.
